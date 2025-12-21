@@ -1,65 +1,85 @@
-// Smooth Scroll for Navigation
-const navLinks = document.querySelectorAll('a[href^="#"]');
-navLinks.forEach((link) => {
-  link.addEventListener('click', function (e) {
+$(document).ready(function () {
+  // Smooth scroll
+  $('nav ul li a').on('click', function (e) {
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    var target = $(this).attr('href');
+    $('html, body').animate({ scrollTop: $(target).offset().top - 70 }, 800);
   });
-});
 
-// Contact Form Validation
-const contactForm = document.querySelector('form');
-if (contactForm) {
-  contactForm.addEventListener('submit', function (e) {
-    const name = contactForm.querySelector('input[type="text"]').value.trim();
-    const email = contactForm.querySelector('input[type="email"]').value.trim();
-    const message = contactForm.querySelector('textarea').value.trim();
+  // Hero Slider
+  let slides = $('.slide');
+  let dots = $('.dot');
+  let current = 0;
+  let slideInterval = setInterval(nextSlide, 5000);
 
-    if (!name || !email || !message) {
-      alert('Please fill in all fields!');
-      e.preventDefault();
-      return false;
-    }
+  function showSlide(index) {
+    slides.removeClass('active').eq(index).addClass('active');
+    dots.removeClass('active').eq(index).addClass('active');
+    current = index;
+  }
 
-    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-    if (!emailPattern.test(email)) {
-      alert('Please enter a valid email address!');
-      e.preventDefault();
-      return false;
-    }
+  function nextSlide() {
+    showSlide((current + 1) % slides.length);
+  }
+  function prevSlide() {
+    showSlide((current - 1 + slides.length) % slides.length);
+  }
+
+  $('.next').click(function () {
+    clearInterval(slideInterval);
+    nextSlide();
+    slideInterval = setInterval(nextSlide, 5000);
   });
-}
-
-// Portfolio Hover Effect
-const portfolioImages = document.querySelectorAll('.projects img');
-portfolioImages.forEach((img) => {
-  img.addEventListener('mouseenter', () => {
-    img.style.transform = 'scale(1.05)';
-    img.style.transition = 'all 0.3s ease';
+  $('.prev').click(function () {
+    clearInterval(slideInterval);
+    prevSlide();
+    slideInterval = setInterval(nextSlide, 5000);
   });
-  img.addEventListener('mouseleave', () => {
-    img.style.transform = 'scale(1)';
+  $('.dot').click(function () {
+    clearInterval(slideInterval);
+    let index = $(this).data('slide');
+    showSlide(index);
+    slideInterval = setInterval(nextSlide, 5000);
   });
-});
 
-// Scroll Animation for Sections
-const sections = document.querySelectorAll('section');
-window.addEventListener('scroll', () => {
-  const scrollPos = window.scrollY + window.innerHeight * 0.8;
-  sections.forEach((section) => {
-    if (scrollPos > section.offsetTop) {
-      section.style.opacity = 1;
-      section.style.transform = 'translateY(0)';
-    } else {
-      section.style.opacity = 0;
-      section.style.transform = 'translateY(50px)';
-    }
+  // Scroll reveal animations
+  function revealOnScroll() {
+    $('.fade-in').each(function () {
+      let elementTop = $(this).offset().top;
+      let windowBottom = $(window).scrollTop() + $(window).height();
+      if (windowBottom > elementTop + 50) {
+        $(this).addClass('active');
+      }
+    });
+  }
+  $(window).on('scroll', revealOnScroll);
+  revealOnScroll();
+
+  // Particles.js configuration
+  particlesJS('particles-js', {
+    particles: {
+      number: { value: 80, density: { enable: true, value_area: 800 } },
+      color: { value: '#ff007f' },
+      shape: { type: 'circle' },
+      opacity: { value: 0.5 },
+      size: { value: 3 },
+      line_linked: {
+        enable: true,
+        distance: 150,
+        color: '#ff007f',
+        opacity: 0.4,
+        width: 1,
+      },
+      move: { enable: true, speed: 2 },
+    },
+    interactivity: {
+      detect_on: 'canvas',
+      events: {
+        onhover: { enable: true, mode: 'repulse' },
+        onclick: { enable: true, mode: 'push' },
+      },
+      modes: { repulse: { distance: 100 }, push: { particles_nb: 4 } },
+    },
+    retina_detect: true,
   });
-});
-
-// Initialize sections on page load
-sections.forEach((section) => {
-  section.style.opacity = 0;
-  section.style.transform = 'translateY(50px)';
 });
