@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexVibe Digital Academy</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="nv.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">NexVibe</div>
+        <ul>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Slider with particles -->
+    <section class="hero">
+      <div id="particles-js"></div>
+      <div class="slider">
+        <div class="slide active">
+          <img
+            src="https://via.placeholder.com/1200x600?text=Web+Development"
+            alt="Web Development"
+          />
+          <div class="slide-caption">
+            <h1>Build Stunning Websites</h1>
+            <p>
+              Empowering you with Web Development, Design & Social Media Skills
+            </p>
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            src="https://via.placeholder.com/1200x600?text=Design"
+            alt="Design"
+          />
+          <div class="slide-caption">
+            <h1>Creative UI/UX Design</h1>
+            <p>Create professional designs that stand out</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            src="https://via.placeholder.com/1200x600?text=Social+Media"
+            alt="Social Media"
+          />
+          <div class="slide-caption">
+            <h1>Social Media Marketing</h1>
+            <p>Grow your online presence effectively</p>
+          </div>
+        </div>
+      </div>
+      <div class="slider-nav">
+        <span class="prev">&#10094;</span>
+        <span class="next">&#10095;</span>
+      </div>
+      <div class="slider-dots">
+        <span class="dot active" data-slide="0"></span>
+        <span class="dot" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+      </div>
+    </section>
+    <!-- About Me -->
+    <section id="about" class="fade-in">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Hello, I'm Nida Batool</h3>
+          <p>
+            I am a passionate digital professional specializing in Web
+            Development, UI/UX Design, and Social Media Marketing. I help
+            individuals and businesses create stunning websites, captivating
+            designs, and effective online marketing campaigns.
+          </p>
+          <p>
+            At NexVibe Digital Academy, I combine practical skills with
+            creativity to empower learners and clients to achieve their digital
+            goals.
+          </p>
+          <a href="#contact" class="btn-contact">Work With Me</a>
+        </div>
+        <div class="about-image">
+          <img src="https://via.placeholder.com/400x400" alt="Nida Batool" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Services -->
+    <section id="services" class="fade-in">
+      <h2>Digital Services</h2>
+      <div class="services">
+        <div class="service-card">
+          <i class="icon">&#128187;</i>
+          <h3>Web Development</h3>
+          <p>
+            Build responsive, modern websites using HTML, CSS, JavaScript, and
+            frameworks.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="icon">&#128396;</i>
+          <h3>UI/UX Design</h3>
+          <p>
+            Create stunning user interfaces, graphics, and logos that make your
+            brand shine.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="icon">&#128241;</i>
+          <h3>Social Media Marketing</h3>
+          <p>
+            Develop campaigns and strategies to grow your online presence
+            effectively.
+          </p>
+        </div>
+        <div class="service-card">
+          <i class="icon">&#128197;</i>
+          <h3>Social Media Management</h3>
+          <p>
+            Manage your platforms efficiently and engage your audience
+            consistently.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academy Courses -->
+    <section id="courses" class="fade-in">
+      <h2>Academy Courses</h2>
+      <div class="courses">
+        <div class="course-card">
+          <h3>Web Development Bootcamp</h3>
+          <p>
+            Learn frontend, backend, and full-stack development in an intensive
+            program.
+          </p>
+        </div>
+        <div class="course-card">
+          <h3>Graphic Design Mastery</h3>
+          <p>
+            Master Adobe tools and Figma to create professional designs and
+            branding.
+          </p>
+        </div>
+        <div class="course-card">
+          <h3>Social Media Marketing</h3>
+          <p>
+            Learn how to grow brands, create campaigns, and analyze results
+            effectively.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="fade-in">
+      <h2>Portfolio</h2>
+      <div class="portfolio">
+        <div class="portfolio-card">
+          <img src="https://via.placeholder.com/400x300" alt="Project 1" />
+          <div class="overlay">Project 1</div>
+        </div>
+        <div class="portfolio-card">
+          <img src="https://via.placeholder.com/400x300" alt="Project 2" />
+          <div class="overlay">Project 2</div>
+        </div>
+        <div class="portfolio-card">
+          <img src="https://via.placeholder.com/400x300" alt="Project 3" />
+          <div class="overlay">Project 3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="fade-in">
+      <h2>Testimonials</h2>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <p>
+            "NexVibe Academy transformed my career. I now build websites
+            professionally!"
+          </p>
+          <h4>- Sarah Khan</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>
+            "The courses are practical and easy to follow. Highly recommend!"
+          </p>
+          <h4>- Ali Raza</h4>
+        </div>
+        <div class="testimonial-card">
+          <p>
+            "I learned social media marketing and increased my client base
+            fast."
+          </p>
+          <h4>- Maria Ahmed</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="fade-in">
+      <h2>Contact Us</h2>
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <footer>
+      &copy; 2025 NexVibe Digital Academy | <a href="#">Facebook</a>
+      <a href="#">Instagram</a> <a href="#">LinkedIn</a>
+    </footer>
+
+    <script src="nv.js"></script>
+    <script src="js/particles.min.js"></script>
+  </body>
+  <script src="contact.js"></script>
+</html>

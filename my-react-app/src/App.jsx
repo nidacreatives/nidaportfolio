@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
@@ -5,6 +6,15 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+=======
+import { useState } from 'react';
+import reactLogo from './assets/react.svg';
+import viteLogo from '/vite.svg';
+import './App.css';
+
+function App() {
+  const [count, setCount] = useState(0);
+>>>>>>> b25e00981528cd0a5ca1bd0848be244287374f89
 
   return (
     <>
@@ -25,6 +35,7 @@ function App() {
           Edit <code>src/App.jsx</code> and save to test HMR
         </p>
       </div>
+<<<<<<< HEAD
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
@@ -33,3 +44,11 @@ function App() {
 }
 
 export default App
+=======
+      <p className="read-the-docs">my app running perfectly</p>
+    </>
+  );
+}
+
+export default App;
+>>>>>>> b25e00981528cd0a5ca1bd0848be244287374f89
